@@ -1,0 +1,189 @@
+/* --- General Body and Font Styles --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Calibri', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    overflow: hidden; /* Prevent scrolling on the main page */
+}
+
+/* --- Main Application Container --- */
+.app-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header Section --- */
+.header {
+    width: 95%;
+    margin: 0.5% auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5% 1%;
+}
+
+.header-left { display: flex; align-items: center; }
+.logo { height: 40px; margin-right: 15px; }
+.title-group { display: flex; flex-direction: column; }
+.title { color: #FF0000; font-size: 1.6rem; font-weight: bold; margin: 0; }
+.subtitle { font-size: 0.8rem; color: #FF0000; margin: 0; }
+.header-right { display: flex; align-items: center; }
+.navigation { flex-grow: 1; text-align: center; }
+.navigation a { text-decoration: none; color: #000000; font-weight: bold; margin: 0 2%; font-size: 1rem; padding-bottom: 5px; }
+.navigation a.active { color: #FF0000; border-bottom: 3px solid #FF0000; }
+.welcome-message { margin-right: 2%; font-size: 0.9rem; }
+.logout-btn { background-color: #f0f0f0; border: 1px solid #dcdcdc; padding: 8px 20px; border-radius: 15px; font-weight: bold; cursor: pointer; }
+
+/* --- Sub-header for Time and Date --- */
+.sub-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5% 2.5%; /* Align with main content padding */
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+/* --- Main Content Layout --- */
+.main-content {
+    display: flex;
+    flex-grow: 1;
+    padding: 1% 2.5%;
+    gap: 2%;
+    overflow: hidden;
+}
+
+/* --- ETA Queue Section (Left Side) --- */
+.eta-queue-container {
+    background-color: #e9ecef;
+    border-radius: 25px;
+    padding: 1.5%;
+    width: 25%; /* Use percentage for width */
+    display: flex;
+    flex-direction: column;
+}
+
+.eta-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 5% 0;
+}
+
+.ETAschedule-card {
+    background-color: #0047AB; /* strong blue */
+    color: white; /* text color */
+    padding: 3% 9.5%;
+    border: 1px solid #000;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 80%;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-bottom: 15px;
+    overflow: auto;
+}
+
+.ETAschedule-card-left {
+    width: 35%;
+    float: left;
+    text-align: center;
+    font-size: larger;
+    font-weight: bold;
+
+}
+
+.ETAschedule-timeslot{
+    margin-bottom: 4%;
+    text-decoration: underline
+}
+
+
+
+.ETAschedule-card-right {
+    width: 60%;
+    float: right;
+    text-align: center;
+}
+
+.ETAschedule-material {
+    font-size: larger;
+    font-weight: bold;
+    margin-bottom: 1%;
+}
+
+.ETAschedule-sitename{
+    font-weight: bold;
+    margin-bottom: 1%;
+}
+
+.scrollable-menu-vertical {
+    overflow-y:auto; /* Enable vertical scrolling when needed */
+    align-items: right;
+}
+
+/* --- Other --- */
+ul, li {
+  list-style-type: none; /* Removes bullet points from unordered lists */
+  padding: 0; /* Removes default padding */
+
+}
+
+/* --- Schedule Columns (Right Side) --- */
+.schedule-columns {
+    display: flex;
+    gap: 2%;
+    flex-grow: 1;
+    width: 73%;
+}
+
+.morning-column, .afternoon-column, .evening-column {
+    background-color: #ced4da; /* Darker grey for the columns */
+    border-radius: 15px;
+    padding: 1.5%;
+    width: 32%; /* Divide space for 3 columns */
+}
+
+.time-title {
+    background-color: #adb5bd; /* Lighter grey for the title background */
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 3%;
+    border-radius: 10px;
+    margin: 0% 0% 5% 0%;
+}
+
+.TimeSchedule-card{
+    background-color: white; /* strong blue */
+    color: black; /* text color */
+    padding: 3% 9.5%;
+    border: 1px solid #000;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 80%;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-bottom: 15px;
+    overflow: auto;
+    text-align: center;
+}
+
+.TimeSchedule-material{
+    font-size: larger;
+    font-weight: bold;
+    margin-bottom: 1%;
+}
+
+.TimeSchedule-sitename{
+    font-weight: bold;
+    margin-bottom: 1%;
+}
+
+.TimeSchedule-supplier{
+    margin-bottom: 1%;
+}

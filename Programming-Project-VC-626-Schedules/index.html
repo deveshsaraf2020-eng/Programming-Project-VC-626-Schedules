@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acciona Delivery Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Updated Tailwind config with official ACCIONA Brand Colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Calibri', 'sans-serif'],
+                    },
+                    colors: {
+                        'acciona-red': '#FF0000',      // RGB 255/0/0 from PDF
+                        'acciona-black': '#000000',    // RGB 0/0/0 from PDF
+                        'acciona-grey-65': '#595959',  // Approximation of 65% Black
+                        'acciona-white': '#FFFFFF',    // Using pure white as base
+                        // Secondary colors from PDF for delivery types
+                        'acciona-wood': '#B4866C',     // RGB 180/134/108
+                        'acciona-concrete': '#909493', // RGB 144/148/147
+                        'acciona-steel': '#909493',    // Using the same grey for steel
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen font-sans">
+
+    <header class="bg-acciona-white text-acciona-black shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://i.imgur.com/b9rpR5b.png" alt="Calendar Icon" class="h-8 w-8">
+                <div>
+                    <h1 class="text-xl font-bold text-acciona-red">Acciona Delivery Pro</h1>
+                    <p class="text-xs text-acciona-grey-65">Advanced Construction Logistics Platform</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-bold">
+                <button id="nav-daily" class="nav-button text-acciona-red">Daily Scheduling</button>
+                <button id="nav-weekly" class="nav-button">Weekly Schedule</button>
+                <button id="nav-new" class="nav-button bg-acciona-red text-white px-4 py-2 rounded-md">New Delivery</button>
+                <button class="nav-button bg-gray-200 px-4 py-2 rounded-md">Logout</button>
+            </nav>
+
+            <nav class="flex md:hidden space-x-2">
+                 <button id="nav-new-mobile" class="nav-button bg-acciona-red text-white p-2 text-xs rounded-md">New</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto p-4 md:p-8">
+        <div id="daily-schedule-page" class="page-content">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-1 bg-white p-4 rounded-xl shadow-md">
+                    <h2 class="text-lg font-bold mb-3 text-acciona-black border-b pb-2">Confirmed ETA Queue</h2>
+                    <div id="eta-queue" class="space-y-3">
+                        <div class="delivery-card bg-acciona-wood text-white p-3 rounded-lg shadow-sm">
+                            <h4 class="font-bold">Wood</h4>
+                            <p class="text-xs">ETA 11:30 AM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold text-center mb-4 text-acciona-grey-65">Morning</h2>
+                        <div id="morning-timeline" class="space-y-3"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold text-center mb-4 text-acciona-grey-65">Afternoon</h2>
+                        <div id="afternoon-timeline" class="space-y-3"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold text-center mb-4 text-acciona-grey-65">Evening</h2>
+                        <div id="evening-timeline" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="weekly-schedule-page" class="page-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Mon</h2><div id="mon-col" class="space-y-2"></div></div>
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Tue</h2><div id="tue-col" class="space-y-2"></div></div>
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Wed</h2><div id="wed-col" class="space-y-2"></div></div>
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Thu</h2><div id="thu-col" class="space-y-2"></div></div>
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Fri</h2><div id="fri-col" class="space-y-2"></div></div>
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Sat</h2><div id="sat-col" class="space-y-2"></div></div>
+                <div class="day-column bg-white p-3 rounded-xl shadow-md text-center"><h2 class="font-bold text-lg mb-2">Sun</h2><div id="sun-col" class="space-y-2"></div></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="add-delivery-modal" class="modal fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50 hidden">
+        <div class="modal-content bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-acciona-black">Schedule a New Delivery</h2>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+            </div>
+            <form id="add-delivery-form" class="space-y-3">
+                 <div>
+                    <label for="material-type" class="block text-sm font-medium text-gray-700">Material Type</label>
+                    <input type="text" id="material-type" class="form-input" placeholder="e.g., Concrete, Wood, Steel" required>
+                </div>
+                <div>
+                    <label for="delivery-date" class="block text-sm font-medium text-gray-700">Delivery Date</label>
+                    <input type="date" id="delivery-date" class="form-input" required>
+                </div>
+                <div>
+                    <label for="delivery-time" class="block text-sm font-medium text-gray-700">Delivery Time</label>
+                    <input type="time" id="delivery-time" class="form-input" required>
+                </div>
+                <div class="pt-4 flex justify-end space-x-3">
+                    <button type="button" id="form-cancel-btn" class="bg-gray-200 text-gray-800 px-6 py-2 rounded-md font-bold">Cancel</button>
+                    <button type="submit" class="bg-acciona-red text-white px-6 py-2 rounded-md font-bold">Add Delivery</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

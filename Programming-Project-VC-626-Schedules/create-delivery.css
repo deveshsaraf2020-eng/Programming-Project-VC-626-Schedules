@@ -1,0 +1,352 @@
+/* Create Delivery Styles - Matching Admin Portal Design */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8f9fa;
+    min-height: 100vh;
+    padding: 2%;
+}
+
+.container {
+    max-width: 90%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 0.8%;
+    box-shadow: 0 0.2% 1% rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Header Styles - Matching Admin Portal */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2% 3%;
+    background: white;
+    border-bottom: 0.1% solid #e9ecef;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1.5%;
+}
+
+.calendar-icon {
+    background: #dc3545;
+    color: white;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.4%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    color: #212529;
+    margin: 0;
+    font-weight: 600;
+}
+
+.logo p {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin: 0;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 3%;
+}
+
+.nav-tabs a {
+    text-decoration: none;
+    color: #6c757d;
+    font-weight: 500;
+    padding: 1% 2%;
+    border-radius: 0.4%;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs a.active {
+    color: #dc3545;
+    background: #fff5f5;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 1% 2%;
+    border-radius: 0.4%;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #c82333;
+}
+
+/* Progress Tabs - Cleaner Design */
+.progress-tabs {
+    display: flex;
+    background: white;
+    padding: 1% 3%;
+    border-bottom: 0.1% solid #e9ecef;
+}
+
+.tab {
+    flex: 1;
+    padding: 1.5% 2%;
+    text-align: center;
+    background: #6c757d;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 2%;
+    margin: 0 0.3%;
+    font-size: 0.9rem;
+}
+
+.tab.active {
+    background: #dc3545;
+    color: white;
+}
+
+/* Form Styles - Clean Design */
+.form-step {
+    display: none;
+    padding: 3% 4%;
+}
+
+.form-step.active {
+    display: block;
+}
+
+.form-section {
+    margin-bottom: 3%;
+}
+
+.form-section h2 {
+    font-size: 1.3rem;
+    color: #212529;
+    margin-bottom: 2%;
+    display: flex;
+    align-items: center;
+    gap: 1%;
+    font-weight: 600;
+}
+
+.form-row {
+    display: flex;
+    gap: 2%;
+    margin-bottom: 2%;
+}
+
+.form-group {
+    flex: 1;
+    margin-bottom: 2%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5%;
+    color: #495057;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1% 1.2%;
+    border: 0.1% solid #ced4da;
+    border-radius: 0.4%;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+    color: #495057;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2% rgba(220, 53, 69, 0.25);
+}
+
+.form-group select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 1% center;
+    background-repeat: no-repeat;
+    background-size: 1.2%;
+    padding-right: 3%;
+    appearance: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 8%;
+    font-family: inherit;
+}
+
+/* Form Actions - Matching Admin Design */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1%;
+    margin-top: 3%;
+    padding-top: 2%;
+    border-top: 0.1% solid #e9ecef;
+}
+
+.btn-back,
+.btn-next,
+.btn-submit {
+    padding: 1% 2.5%;
+    border: none;
+    border-radius: 0.4%;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 12%;
+}
+
+.btn-back {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+}
+
+.btn-next,
+.btn-submit {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+    background: #c82333;
+}
+
+/* Error and Success Messages */
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 1.5%;
+    border-radius: 0.4%;
+    margin: 2% 3%;
+    border: 0.1% solid #f5c6cb;
+    font-size: 0.9rem;
+}
+
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 1.5%;
+    border-radius: 0.4%;
+    margin: 2% 3%;
+    border: 0.1% solid #c3e6cb;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 1.5%;
+        text-align: center;
+    }
+    
+    .nav-tabs {
+        order: -1;
+        justify-content: center;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .progress-tabs {
+        flex-direction: column;
+        padding: 1%;
+    }
+    
+    .tab {
+        border-radius: 0.4%;
+        margin: 0.2% 0;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 1%;
+    }
+    
+    .btn-back,
+    .btn-next,
+    .btn-submit {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .container {
+        max-width: 95%;
+    }
+    
+    body {
+        padding: 1%;
+    }
+    
+    .form-step {
+        padding: 2%;
+    }
+    
+    .calendar-icon {
+        width: 15%;
+        height: 15%;
+    }
+}
+
+/* Validation styles - Clean */
+.form-group input:invalid,
+.form-group select:invalid {
+    border-color: #dc3545;
+}
+
+.form-group input:valid,
+.form-group select:valid {
+    border-color: #28a745;
+}
+
+/* Loading states */
+.btn-next:disabled,
+.btn-submit:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Custom checkbox/radio styles */
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 0.5%;
+}

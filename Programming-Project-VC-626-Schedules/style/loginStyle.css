@@ -1,0 +1,66 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #595959;
+    font-family: Calibri;
+    margin: 0px;
+}
+
+.loginBody {
+    background-color: white;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1em;
+    min-width: 20%;
+    min-height: 40%;
+    padding: 3rem;
+    margin: 1em;
+}
+
+h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: x-large;
+}
+
+h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: large;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+label {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding: .5em;
+    background-color: white;
+    border: 2px solid #C6C6C6;
+    border-radius: .3em;
+    /* padding: .3em;
+    padding-left: 15vw;
+    padding-right: 15vw; */
+}
+
+input[type="submit"] {
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    border-radius: .3em;
+    border-color: red;
+    padding: .5em;
+}

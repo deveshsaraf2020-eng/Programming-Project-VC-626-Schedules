@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acciona Delivery Pro - TV Display</title>
+    <!-- Link to the single, integrated CSS file -->
+    <link rel="stylesheet" href="integrated-style.css">
+</head>
+<body>
+
+    <!-- Main container for the entire application interface -->
+    <div class="app-container">
+        
+        <!-- Shared Header Section -->
+        <header class="header">
+            <div class="header-left">
+                <img src="https://i.imgur.com/b9rpR5b.png" alt="Calendar Icon" class="logo">
+                <div class="title-group">
+                    <h1 class="title">Acciona Delivery Pro</h1>
+                    <p class="subtitle">Advanced Construction Logistics Platform</p>
+                </div>
+            </div>
+            <nav class="navigation">
+                <a href="#" id="daily-link">Daily Scheduling</a>
+                <a href="#" id="weekly-link" class="active">Weekly Schedule</a>
+            </nav>
+            <div class="header-right">
+                <span class="welcome-message">Welcome, &lt;Public Display Name&gt;</span>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main content area that will hold the different views -->
+        <main class="main-content-area">
+            
+            <!-- TV Weekly View (Visible by default) -->
+            <div id="weekly-view" class="view">
+                <div class="schedule-grid">
+                    <div class="day-column">
+                        <div class="day-title">Mon</div>
+                        <div class="deliveries">
+                            <p class="time-label">Morning</p>
+                            <div class="delivery-item wood"><strong>Wood</strong><span>&lt;DeliveryName&gt;</span><span>&lt;Site&gt;</span></div>
+                            <div class="delivery-item steel"><strong>Steel</strong><span>&lt;DeliveryName&gt;</span><span>&lt;Site&gt;</span></div>
+                            <p class="time-label">Afternoon</p>
+                            <div class="delivery-item concrete"><strong>Concrete</strong><span>&lt;DeliveryName&gt;</span><span>&lt;Site&gt;</span></div>
+                            <p class="time-label">Evening</p>
+                            <div class="delivery-item steel"><strong>Steel</strong><span>&lt;DeliveryName&gt;</span><span>&lt;Site&gt;</span></div>
+                        </div>
+                    </div>
+                    <div class="day-column"><div class="day-title">Tue</div><div class="deliveries"><p class="time-label">Morning</p><p class="time-label">Afternoon</p><p class="time-label">Evening</p></div></div>
+                    <div class="day-column"><div class="day-title">Wed</div><div class="deliveries"><p class="time-label">Morning</p><div class="delivery-item concrete"><strong>Concrete</strong></div><p class="time-label">Afternoon</p><p class="time-label">Evening</p></div></div>
+                    <div class="day-column"><div class="day-title">Thu</div><div class="deliveries"><p class="time-label">Morning</p><div class="delivery-item concrete"><strong>Concrete</strong></div><p class="time-label">Afternoon</p><p class="time-label">Evening</p></div></div>
+                    <div class="day-column"><div class="day-title">Fri</div><div class="deliveries"><p class="time-label">Morning</p><p class="time-label">Afternoon</p><p class="time-label">Evening</p></div></div>
+                    <div class="day-column"><div class="day-title">Sat</div><div class="deliveries"><p class="time-label">Morning</p><p class="time-label">Afternoon</p><p class="time-label">Evening</p></div></div>
+                    <div class="day-column"><div class="day-title">Sun</div><div class="deliveries"><p class="time-label">Morning</p><p class="time-label">Afternoon</p><p class="time-label">Evening</p></div></div>
+                </div>
+            </div>
+
+            <!-- TV Daily View (Hidden by default) -->
+            <div id="daily-view" class="view hidden">
+                <div class="sub-header">
+                    <div class="time-display">&lt;Time&gt;</div>
+                    <div class="date-display">&lt;Date&gt;</div>
+                </div>
+                <div class="daily-content-wrapper">
+                    <aside class="eta-queue-container">
+                        <h2 class="eta-title">Confirmed ETA Queue</h2>
+                        <div class="eta-list">
+                            <div class="eta-timeline">
+                                <!-- Corrected structure for ETA items -->
+                                <div class="eta-item" style="top: 0%;">
+                                    <span class="eta-time">10AM</span>
+                                    <div class="eta-card steel">
+                                        <strong>Steel</strong><span>Site A</span><span>Supplier Company</span><span>ETA 10:00 AM</span>
+                                    </div>
+                                </div>
+                                <div class="eta-item" style="top: 30%;">
+                                    <span class="eta-time">11AM</span>
+                                    <div class="eta-card wood">
+                                        <strong>Wood</strong><span>Site A</span><span>Supplier Company</span><span>ETA 11:30 AM</span>
+                                    </div>
+                                </div>
+                                <div class="eta-item" style="top: 60%;">
+                                    <span class="eta-time">12AM</span>
+                                    <div class="eta-card ppe">
+                                        <strong>PPE</strong><span>Site B</span><span>Supplier Company</span><span>ETA 12:00 AM</span>
+                                    </div>
+                                </div>
+                                <div class="eta-item" style="top: 90%;">
+                                    <span class="eta-time">1PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                    <section class="schedule-columns">
+                        <div class="time-column"><h2 class="time-title">Morning</h2><div class="delivery-item-daily steel"><strong>Steel</strong><span>Site B</span><span>Morning</span></div></div>
+                        <div class="time-column"><h2 class="time-title">Afternoon</h2><div class="delivery-item-daily wood"><strong>Wood</strong><span>Site A</span><span>Afternoon</span></div></div>
+                        <div class="time-column"><h2 class="time-title">Evening</h2></div>
+                    </section>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Link to the single, integrated JavaScript file -->
+    <script src="integrated-script.js"></script>
+</body>
+</html>

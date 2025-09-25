@@ -1,0 +1,278 @@
+/* --- General Reset and Body --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: 'Calibri', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* --- App Container --- */
+.app-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- Header --- */
+.header {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    height: 30px;
+    margin-right: 10px;
+}
+
+.title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    color: #FF0000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: #FF0000;
+    margin: 0;
+}
+
+.navigation {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+    margin: 0 6px;
+    font-size: 0.9rem;
+}
+
+.navigation a.active {
+    color: #FF0000;
+    border-bottom: 2px solid #FF0000;
+}
+
+/* --- Sub Header (Time & Date) --- */
+.sub-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+/* --- Main Content --- */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* --- ETA Queue --- */
+.eta-queue-container {
+    background-color: #e9ecef;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.eta-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.scrollable-menu-vertical {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* --- ETA Cards --- */
+.ETAschedule-card {
+    background-color: #0047AB;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+}
+
+.ETAschedule-timeslot {
+    text-decoration: underline;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.ETAschedule-material {
+    font-weight: bold;
+    font-size: 1rem;
+    word-wrap: break-word;
+}
+
+.ETAschedule-sitename {
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* --- Schedule Columns --- */
+.schedule-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.morning-column,
+.afternoon-column,
+.evening-column {
+    background-color: #ced4da;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.time-title {
+    background-color: #adb5bd;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* --- TimeSchedule Cards --- */
+.TimeSchedule-card {
+    background-color: #fff;
+    color: #000;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    word-wrap: break-word;
+}
+
+.TimeSchedule-material {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.TimeSchedule-sitename,
+.TimeSchedule-supplier {
+    font-size: 0.85rem;
+}
+
+/* --- Modal --- */
+.eventModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Modal Content */
+.eventModal-content {
+    background-color: #fff;
+    width: 95%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.eventModal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.eventModal-content label {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.eventModal-content input,
+.eventModal-content select {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #000;
+    font-family: 'Calibri', Arial, sans-serif;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+/* Optional: Custom dropdown arrow for selects */
+.eventModal-content select {
+    background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2212%22%20height%3D%227%22%20viewBox%3D%220%200%2012%207%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M1%200l5%207%205-7H1z%22%20fill%3D%22%23666%22/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px 7px;
+    padding-right: 30px;
+}
+
+
+/* Close Button */
+.closeEventDetails {
+    background-color: #ccc;
+    border: none;
+    padding: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* --- Utility --- */
+* {
+    box-sizing: border-box;
+}
+
+ul, li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
